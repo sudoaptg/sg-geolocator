@@ -293,8 +293,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "add-photos":
-        import json
-
         from .retrieval import add_photos
 
         cases = json.load(open(args.exclude_cases))["cases"] if args.exclude_cases else None
