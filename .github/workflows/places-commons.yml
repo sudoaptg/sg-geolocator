@@ -19,7 +19,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install numpy && pip install -e . --no-deps
+      - run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
       - name: Merge
         env:
           GH_TOKEN: ${{ github.token }}
