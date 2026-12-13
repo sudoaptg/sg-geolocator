@@ -1,0 +1,995 @@
+{
+ "note": "Geotagged Wikimedia Commons photos (camera position = answer), estate and skyline views spread over the island, for the island-wide search benchmark. Links only: photos remain on Commons under the licence named in each case (see 'page').",
+ "cases": [
+  {
+   "name": "commons-56121349",
+   "page": "https://commons.wikimedia.org/wiki/File:Singapore_Skyline_-_panoramio_(4).jpg",
+   "title": "File:Singapore Skyline - panoramio (4).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Singapore_Skyline_-_panoramio_%284%29.jpg/1280px-Singapore_Skyline_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.280246,
+   "lon": 103.855777,
+   "license": "CC BY-SA 3.0",
+   "author": "Ong Chi Hang",
+   "image": "commons-56121349.jpg",
+   "composition": {
+    "sky": 0.41,
+    "building": 0.5,
+    "water": 0.07,
+    "green": 0.0
+   },
+   "edges": 14
+  },
+  {
+   "name": "commons-148541106",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_211_Marsiling_Crescent_15-05-2024(1).jpg",
+   "title": "File:Block 211 Marsiling Crescent 15-05-2024(1).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Block_211_Marsiling_Crescent_15-05-2024%281%29.jpg/1280px-Block_211_Marsiling_Crescent_15-05-2024%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.445819,
+   "lon": 103.773436,
+   "license": "CC BY-SA 4.0",
+   "author": "LN9267",
+   "image": "commons-148541106.jpg",
+   "composition": {
+    "sky": 0.22,
+    "building": 0.35,
+    "water": 0.0,
+    "green": 0.15
+   },
+   "edges": 32
+  },
+  {
+   "name": "commons-52354092",
+   "page": "https://commons.wikimedia.org/wiki/File:Alessandrea_Condominium_-_panoramio.jpg",
+   "title": "File:Alessandrea Condominium - panoramio.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Alessandrea_Condominium_-_panoramio.jpg/1280px-Alessandrea_Condominium_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.289036,
+   "lon": 103.821058,
+   "license": "CC BY 3.0",
+   "author": "Mezanur Rahman",
+   "image": "commons-52354092.jpg",
+   "composition": {
+    "sky": 0.17,
+    "building": 0.48,
+    "water": 0.03,
+    "green": 0.32
+   },
+   "edges": 48
+  },
+  {
+   "name": "commons-72399018",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_view_HDB_at_Punggol_Waterway.jpg",
+   "title": "File:Panorama view HDB at Punggol Waterway.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Panorama_view_HDB_at_Punggol_Waterway.jpg/1280px-Panorama_view_HDB_at_Punggol_Waterway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.403625,
+   "lon": 103.913425,
+   "license": "CC BY-SA 4.0",
+   "author": "Deoma12",
+   "image": "commons-72399018.jpg",
+   "composition": {
+    "sky": 0.23,
+    "building": 0.3,
+    "water": 0.33,
+    "green": 0.13
+   },
+   "edges": 42
+  },
+  {
+   "name": "commons-162031770",
+   "page": "https://commons.wikimedia.org/wiki/File:NUHS_Tower,_Singapore_(2025)_-_img_01.jpg",
+   "title": "File:NUHS Tower, Singapore (2025) - img 01.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/NUHS_Tower%2C_Singapore_%282025%29_-_img_01.jpg/1280px-NUHS_Tower%2C_Singapore_%282025%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.291681,
+   "lon": 103.783858,
+   "license": "CC BY 4.0",
+   "author": "Chainwit.",
+   "image": "commons-162031770.jpg",
+   "composition": {
+    "sky": 0.28,
+    "building": 0.32,
+    "water": 0.0,
+    "green": 0.35
+   },
+   "edges": 34
+  },
+  {
+   "name": "commons-74117741",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_West_Coast_Park,_shot_2016.jpg",
+   "title": "File:Aerial panorama of West Coast Park, shot 2016.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Aerial_panorama_of_West_Coast_Park%2C_shot_2016.jpg/1280px-Aerial_panorama_of_West_Coast_Park%2C_shot_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.29759,
+   "lon": 103.761098,
+   "license": "CC BY-SA 4.0",
+   "author": "Bob T",
+   "image": "commons-74117741.jpg",
+   "composition": {
+    "sky": 0.23,
+    "building": 0.44,
+    "water": 0.03,
+    "green": 0.25
+   },
+   "edges": 48
+  },
+  {
+   "name": "commons-177718413",
+   "page": "https://commons.wikimedia.org/wiki/File:2023-07-10-L1000712_-_HDB_Hub_cropped.jpg",
+   "title": "File:2023-07-10-L1000712 - HDB Hub cropped.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2023-07-10-L1000712_-_HDB_Hub_cropped.jpg/1280px-2023-07-10-L1000712_-_HDB_Hub_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.328236,
+   "lon": 103.850172,
+   "license": "CC BY-SA 4.0",
+   "author": "Hydroxpert",
+   "image": "commons-177718413.jpg",
+   "composition": {
+    "sky": 0.26,
+    "building": 0.55,
+    "water": 0.0,
+    "green": 0.19
+   },
+   "edges": 35
+  },
+  {
+   "name": "commons-204195288",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_IKEA_Singapore_from_near_a_bridge.jpg",
+   "title": "File:View of IKEA Singapore from near a bridge.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/View_of_IKEA_Singapore_from_near_a_bridge.jpg/1280px-View_of_IKEA_Singapore_from_near_a_bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.288325,
+   "lon": 103.805314,
+   "license": "CC BY 2.0",
+   "author": "Karl Baron",
+   "image": "commons-204195288.jpg",
+   "composition": {
+    "sky": 0.14,
+    "building": 0.42,
+    "water": 0.0,
+    "green": 0.11
+   },
+   "edges": 40
+  },
+  {
+   "name": "commons-113135691",
+   "page": "https://commons.wikimedia.org/wiki/File:Bidadari_HDB_flats_nearly_completed_20211207_134153.jpg",
+   "title": "File:Bidadari HDB flats nearly completed 20211207 134153.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Bidadari_HDB_flats_nearly_completed_20211207_134153.jpg/1280px-Bidadari_HDB_flats_nearly_completed_20211207_134153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.338432,
+   "lon": 103.870721,
+   "license": "CC BY-SA 4.0",
+   "author": "ZKang123",
+   "image": "commons-113135691.jpg",
+   "composition": {
+    "sky": 0.2,
+    "building": 0.29,
+    "water": 0.0,
+    "green": 0.14
+   },
+   "edges": 42
+  },
+  {
+   "name": "commons-148875691",
+   "page": "https://commons.wikimedia.org/wiki/File:Tengah_Singapore_HDB_20240529_151535.jpg",
+   "title": "File:Tengah Singapore HDB 20240529 151535.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Tengah_Singapore_HDB_20240529_151535.jpg/1280px-Tengah_Singapore_HDB_20240529_151535.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.362401,
+   "lon": 103.73143,
+   "license": "CC BY-SA 4.0",
+   "author": "ZKang123",
+   "image": "commons-148875691.jpg",
+   "composition": {
+    "sky": 0.26,
+    "building": 0.29,
+    "water": 0.0,
+    "green": 0.04
+   },
+   "edges": 30
+  },
+  {
+   "name": "commons-121528131",
+   "page": "https://commons.wikimedia.org/wiki/File:Sin_Ming_Court_HDB_estate_with_Central_Catchment_Area_Nature_Reserve_in_background_-_2022-07-23.jpg",
+   "title": "File:Sin Ming Court HDB estate with Central Catchment Area Nature Reserve in background - 2022-07-23.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sin_Ming_Court_HDB_estate_with_Central_Catchment_Area_Nature_Reserve_in_background_-_2022-07-23.jpg/1280px-Sin_Ming_Court_HDB_estate_with_Central_Catchment_Area_Nature_Reserve_in_background_-_2022-07-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.35965,
+   "lon": 103.832558,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-121528131.jpg",
+   "composition": {
+    "sky": 0.39,
+    "building": 0.39,
+    "water": 0.0,
+    "green": 0.1
+   },
+   "edges": 29
+  },
+  {
+   "name": "commons-54036214",
+   "page": "https://commons.wikimedia.org/wiki/File:Jurong_Junior_College_Main_Block.jpg",
+   "title": "File:Jurong Junior College Main Block.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Jurong_Junior_College_Main_Block.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "lat": 1.3511,
+   "lon": 103.7136,
+   "license": "CC BY-SA 4.0",
+   "author": "JohnLim99",
+   "image": "commons-54036214.jpg",
+   "composition": {
+    "sky": 0.17,
+    "building": 0.83,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 18
+  },
+  {
+   "name": "commons-125056341",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_201_Ang_Mo_Kio_Avenue_3.jpg",
+   "title": "File:Block 201 Ang Mo Kio Avenue 3.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Block_201_Ang_Mo_Kio_Avenue_3.jpg/1280px-Block_201_Ang_Mo_Kio_Avenue_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.368839,
+   "lon": 103.844025,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-125056341.jpg",
+   "composition": {
+    "sky": 0.32,
+    "building": 0.48,
+    "water": 0.0,
+    "green": 0.04
+   },
+   "edges": 27
+  },
+  {
+   "name": "commons-171786208",
+   "page": "https://commons.wikimedia.org/wiki/File:Views_from_Hotel_Boss_06-08-2025(2).jpg",
+   "title": "File:Views from Hotel Boss 06-08-2025(2).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Views_from_Hotel_Boss_06-08-2025%282%29.jpg/1280px-Views_from_Hotel_Boss_06-08-2025%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.305644,
+   "lon": 103.86045,
+   "license": "CC BY-SA 4.0",
+   "author": "LN9267",
+   "image": "commons-171786208.jpg",
+   "composition": {
+    "sky": 0.22,
+    "building": 0.76,
+    "water": 0.0,
+    "green": 0.02
+   },
+   "edges": 41
+  },
+  {
+   "name": "commons-8520664",
+   "page": "https://commons.wikimedia.org/wiki/File:PublicHousing-TanglinHalt-Singapore-20090317.jpg",
+   "title": "File:PublicHousing-TanglinHalt-Singapore-20090317.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PublicHousing-TanglinHalt-Singapore-20090317.jpg/1280px-PublicHousing-TanglinHalt-Singapore-20090317.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.302175,
+   "lon": 103.798044,
+   "license": "CC BY 2.0",
+   "author": "Kok Leng Yeo from Singapore.",
+   "image": "commons-8520664.jpg",
+   "composition": {
+    "sky": 0.51,
+    "building": 0.49,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 32
+  },
+  {
+   "name": "commons-113358163",
+   "page": "https://commons.wikimedia.org/wiki/File:Park_path_in_Bukit_Panjang_Park_running_adjacent_to_Blk_201_Petir_Road.jpg",
+   "title": "File:Park path in Bukit Panjang Park running adjacent to Blk 201 Petir Road.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Park_path_in_Bukit_Panjang_Park_running_adjacent_to_Blk_201_Petir_Road.jpg/1280px-Park_path_in_Bukit_Panjang_Park_running_adjacent_to_Blk_201_Petir_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.371719,
+   "lon": 103.775519,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-113358163.jpg",
+   "composition": {
+    "sky": 0.07,
+    "building": 0.28,
+    "water": 0.0,
+    "green": 0.39
+   },
+   "edges": 25
+  },
+  {
+   "name": "commons-122318373",
+   "page": "https://commons.wikimedia.org/wiki/File:Aljunied_station_west_view_towards_east_May_2022_2.jpg",
+   "title": "File:Aljunied station west view towards east May 2022 2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Aljunied_station_west_view_towards_east_May_2022_2.jpg/1280px-Aljunied_station_west_view_towards_east_May_2022_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.316636,
+   "lon": 103.881897,
+   "license": "CC BY-SA 4.0",
+   "author": "Vincent60030",
+   "image": "commons-122318373.jpg",
+   "composition": {
+    "sky": 0.19,
+    "building": 0.39,
+    "water": 0.0,
+    "green": 0.06
+   },
+   "edges": 23
+  },
+  {
+   "name": "commons-77765774",
+   "page": "https://commons.wikimedia.org/wiki/File:Jurong_West_skyline_from_Boon_Lay_Avenue_-_April_2019.jpg",
+   "title": "File:Jurong West skyline from Boon Lay Avenue - April 2019.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jurong_West_skyline_from_Boon_Lay_Avenue_-_April_2019.jpg/1280px-Jurong_West_skyline_from_Boon_Lay_Avenue_-_April_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.346305,
+   "lon": 103.710803,
+   "license": "CC BY-SA 4.0",
+   "author": "Allkayloh",
+   "image": "commons-77765774.jpg",
+   "composition": {
+    "sky": 0.49,
+    "building": 0.33,
+    "water": 0.0,
+    "green": 0.18
+   },
+   "edges": 9
+  },
+  {
+   "name": "commons-45047899",
+   "page": "https://commons.wikimedia.org/wiki/File:Singapore_skyline_with_iconic_structures_such_as_MBS_and_Singapore_Flyer_(13381795083).jpg",
+   "title": "File:Singapore skyline with iconic structures such as MBS and Singapore Flyer (13381795083).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Singapore_skyline_with_iconic_structures_such_as_MBS_and_Singapore_Flyer_%2813381795083%29.jpg/1280px-Singapore_skyline_with_iconic_structures_such_as_MBS_and_Singapore_Flyer_%2813381795083%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.289733,
+   "lon": 103.868114,
+   "license": "CC BY-SA 2.0",
+   "author": "Nicolas Lannuzel from Singapore, Singapore",
+   "image": "commons-45047899.jpg",
+   "composition": {
+    "sky": 0.49,
+    "building": 0.23,
+    "water": 0.07,
+    "green": 0.2
+   },
+   "edges": 40
+  },
+  {
+   "name": "commons-148549777",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_32_New_Upper_Changi_Road_16-05-2024.jpg",
+   "title": "File:Block 32 New Upper Changi Road 16-05-2024.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Block_32_New_Upper_Changi_Road_16-05-2024.jpg/1280px-Block_32_New_Upper_Changi_Road_16-05-2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.3233,
+   "lon": 103.925286,
+   "license": "CC BY-SA 4.0",
+   "author": "LN9267",
+   "image": "commons-148549777.jpg",
+   "composition": {
+    "sky": 0.19,
+    "building": 0.79,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 14
+  },
+  {
+   "name": "commons-45595562",
+   "page": "https://commons.wikimedia.org/wiki/File:Nan_Chiau_High_Arial_View_2015.jpg",
+   "title": "File:Nan Chiau High Arial View 2015.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Nan_Chiau_High_Arial_View_2015.jpg/1280px-Nan_Chiau_High_Arial_View_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.308381,
+   "lon": 103.8901,
+   "license": "CC BY-SA 4.0",
+   "author": "Nchssg'15",
+   "image": "commons-45595562.jpg",
+   "composition": {
+    "sky": 0.41,
+    "building": 0.37,
+    "water": 0.02,
+    "green": 0.19
+   },
+   "edges": 47
+  },
+  {
+   "name": "commons-177631816",
+   "page": "https://commons.wikimedia.org/wiki/File:Goodwood_Park_Hotel_Tower_Block,_October_2025.jpg",
+   "title": "File:Goodwood Park Hotel Tower Block, October 2025.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Goodwood_Park_Hotel_Tower_Block%2C_October_2025.jpg/1280px-Goodwood_Park_Hotel_Tower_Block%2C_October_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.310558,
+   "lon": 103.832993,
+   "license": "CC BY-SA 4.0",
+   "author": "GoAheadFan95",
+   "image": "commons-177631816.jpg",
+   "composition": {
+    "sky": 0.21,
+    "building": 0.4,
+    "water": 0.0,
+    "green": 0.38
+   },
+   "edges": 32
+  },
+  {
+   "name": "commons-75268419",
+   "page": "https://commons.wikimedia.org/wiki/File:Jurong_West_Town_Centre_23,_Dec_18.jpg",
+   "title": "File:Jurong West Town Centre 23, Dec 18.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Jurong_West_Town_Centre_23%2C_Dec_18.jpg/1280px-Jurong_West_Town_Centre_23%2C_Dec_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.339562,
+   "lon": 103.703569,
+   "license": "CC BY-SA 4.0",
+   "author": "Allkayloh",
+   "image": "commons-75268419.jpg",
+   "composition": {
+    "sky": 0.36,
+    "building": 0.37,
+    "water": 0.0,
+    "green": 0.27
+   },
+   "edges": 31
+  },
+  {
+   "name": "commons-54269626",
+   "page": "https://commons.wikimedia.org/wiki/File:UE_Bizhub_East_Hotel_Blk_-_panoramio_(1).jpg",
+   "title": "File:UE Bizhub East Hotel Blk - panoramio (1).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/UE_Bizhub_East_Hotel_Blk_-_panoramio_%281%29.jpg/1280px-UE_Bizhub_East_Hotel_Blk_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.335603,
+   "lon": 103.962899,
+   "license": "CC BY 3.0",
+   "author": "Mezanur Rahman",
+   "image": "commons-54269626.jpg",
+   "composition": {
+    "sky": 0.17,
+    "building": 0.82,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 35
+  },
+  {
+   "name": "commons-26762922",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_9_of_Gillman_Barracks,_Singapore_-_20130614-01.JPG",
+   "title": "File:Block 9 of Gillman Barracks, Singapore - 20130614-01.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Block_9_of_Gillman_Barracks%2C_Singapore_-_20130614-01.JPG/1280px-Block_9_of_Gillman_Barracks%2C_Singapore_-_20130614-01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.2784,
+   "lon": 103.80459,
+   "license": "CC BY-SA 3.0",
+   "author": "Jacklee",
+   "image": "commons-26762922.jpg",
+   "composition": {
+    "sky": 0.38,
+    "building": 0.22,
+    "water": 0.0,
+    "green": 0.27
+   },
+   "edges": 34
+  },
+  {
+   "name": "commons-113434142",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_Pedestrian_Bridge_looking_north_on_Punggol_Way,_near_Matilda_Portico.jpg",
+   "title": "File:View from Pedestrian Bridge looking north on Punggol Way, near Matilda Portico.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/View_from_Pedestrian_Bridge_looking_north_on_Punggol_Way%2C_near_Matilda_Portico.jpg/1280px-View_from_Pedestrian_Bridge_looking_north_on_Punggol_Way%2C_near_Matilda_Portico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.402092,
+   "lon": 103.896378,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-113434142.jpg",
+   "composition": {
+    "sky": 0.28,
+    "building": 0.31,
+    "water": 0.0,
+    "green": 0.17
+   },
+   "edges": 44
+  },
+  {
+   "name": "commons-24521414",
+   "page": "https://commons.wikimedia.org/wiki/File:Public_Housing,_Queenstown,_Singapore_(3403764181).jpg",
+   "title": "File:Public Housing, Queenstown, Singapore (3403764181).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Public_Housing%2C_Queenstown%2C_Singapore_%283403764181%29.jpg/1280px-Public_Housing%2C_Queenstown%2C_Singapore_%283403764181%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.299874,
+   "lon": 103.803098,
+   "license": "CC BY 2.0",
+   "author": "yeowatzup",
+   "image": "commons-24521414.jpg",
+   "composition": {
+    "sky": 0.43,
+    "building": 0.57,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 13
+  },
+  {
+   "name": "commons-200536295",
+   "page": "https://commons.wikimedia.org/wiki/File:Garden_Farmway_viewed_from_TGA.jpg",
+   "title": "File:Garden Farmway viewed from TGA.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Garden_Farmway_viewed_from_TGA.jpg/1280px-Garden_Farmway_viewed_from_TGA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.356697,
+   "lon": 103.728942,
+   "license": "CC0",
+   "author": "ChenXinYu1996",
+   "image": "commons-200536295.jpg",
+   "composition": {
+    "sky": 0.23,
+    "building": 0.57,
+    "water": 0.0,
+    "green": 0.17
+   },
+   "edges": 37
+  },
+  {
+   "name": "commons-162830551",
+   "page": "https://commons.wikimedia.org/wiki/File:HDB_flats_on_the_Sims_Avenue,_Eunos_(2025)_-_img_09.jpg",
+   "title": "File:HDB flats on the Sims Avenue, Eunos (2025) - img 09.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/HDB_flats_on_the_Sims_Avenue%2C_Eunos_%282025%29_-_img_09.jpg/1280px-HDB_flats_on_the_Sims_Avenue%2C_Eunos_%282025%29_-_img_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.318169,
+   "lon": 103.900231,
+   "license": "CC BY 4.0",
+   "author": "Chainwit.",
+   "image": "commons-162830551.jpg",
+   "composition": {
+    "sky": 0.29,
+    "building": 0.37,
+    "water": 0.0,
+    "green": 0.21
+   },
+   "edges": 44
+  },
+  {
+   "name": "commons-156395336",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_59_Marine_Terrace_01-12-2024(3).jpg",
+   "title": "File:Block 59 Marine Terrace 01-12-2024(3).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Block_59_Marine_Terrace_01-12-2024%283%29.jpg/1280px-Block_59_Marine_Terrace_01-12-2024%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.305931,
+   "lon": 103.914994,
+   "license": "CC BY-SA 4.0",
+   "author": "LN9267",
+   "image": "commons-156395336.jpg",
+   "composition": {
+    "sky": 0.27,
+    "building": 0.45,
+    "water": 0.0,
+    "green": 0.27
+   },
+   "edges": 14
+  },
+  {
+   "name": "commons-74120659",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_Panorama_of_Anglo_Chinese_School_Independent_in_Dover_Road,_Singapore._Shot_2016.jpg",
+   "title": "File:Aerial Panorama of Anglo Chinese School Independent in Dover Road, Singapore. Shot 2016.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Aerial_Panorama_of_Anglo_Chinese_School_Independent_in_Dover_Road%2C_Singapore._Shot_2016.jpg/1280px-Aerial_Panorama_of_Anglo_Chinese_School_Independent_in_Dover_Road%2C_Singapore._Shot_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.301632,
+   "lon": 103.782983,
+   "license": "CC BY-SA 4.0",
+   "author": "Bob T",
+   "image": "commons-74120659.jpg",
+   "composition": {
+    "sky": 0.16,
+    "building": 0.4,
+    "water": 0.06,
+    "green": 0.15
+   },
+   "edges": 38
+  },
+  {
+   "name": "commons-934248",
+   "page": "https://commons.wikimedia.org/wiki/File:SITblocks-front.JPG",
+   "title": "File:SITblocks-front.JPG",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/SITblocks-front.JPG/1280px-SITblocks-front.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.285944,
+   "lon": 103.830056,
+   "license": "CC BY-SA 3.0",
+   "author": "mailer_diablo",
+   "image": "commons-934248.jpg",
+   "composition": {
+    "sky": 0.16,
+    "building": 0.34,
+    "water": 0.0,
+    "green": 0.27
+   },
+   "edges": 27
+  },
+  {
+   "name": "commons-166377132",
+   "page": "https://commons.wikimedia.org/wiki/File:Pusara_Aman_Muslim_Cemetery,_Blk_S-1-1.jpg",
+   "title": "File:Pusara Aman Muslim Cemetery, Blk S-1-1.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pusara_Aman_Muslim_Cemetery%2C_Blk_S-1-1.jpg/1280px-Pusara_Aman_Muslim_Cemetery%2C_Blk_S-1-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.372697,
+   "lon": 103.694022,
+   "license": "CC BY 2.0",
+   "author": "Muhammad Adrian",
+   "image": "commons-166377132.jpg",
+   "composition": {
+    "sky": 0.25,
+    "building": 0.27,
+    "water": 0.0,
+    "green": 0.24
+   },
+   "edges": 34
+  },
+  {
+   "name": "commons-199904818",
+   "page": "https://commons.wikimedia.org/wiki/File:CR306_Site_overview_20260918_090314.jpg",
+   "title": "File:CR306 Site overview 20260918 090314.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/CR306_Site_overview_20260918_090314.jpg/1280px-CR306_Site_overview_20260918_090314.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.314313,
+   "lon": 103.69827,
+   "license": "CC BY-SA 4.0",
+   "author": "ZKang123",
+   "image": "commons-199904818.jpg",
+   "composition": {
+    "sky": 0.24,
+    "building": 0.4,
+    "water": 0.0,
+    "green": 0.17
+   },
+   "edges": 32
+  },
+  {
+   "name": "commons-120011271",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_9_at_Redhill_Close_estate_in_Singapore.jpg",
+   "title": "File:Block 9 at Redhill Close estate in Singapore.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Block_9_at_Redhill_Close_estate_in_Singapore.jpg/1280px-Block_9_at_Redhill_Close_estate_in_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.284742,
+   "lon": 103.816192,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-120011271.jpg",
+   "composition": {
+    "sky": 0.25,
+    "building": 0.23,
+    "water": 0.0,
+    "green": 0.3
+   },
+   "edges": 28
+  },
+  {
+   "name": "commons-162692819",
+   "page": "https://commons.wikimedia.org/wiki/File:Sophia_Flats,_Singapore_(2025)_-_img_02.jpg",
+   "title": "File:Sophia Flats, Singapore (2025) - img 02.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Sophia_Flats%2C_Singapore_%282025%29_-_img_02.jpg/1280px-Sophia_Flats%2C_Singapore_%282025%29_-_img_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.301881,
+   "lon": 103.848822,
+   "license": "CC BY 4.0",
+   "author": "Chainwit.",
+   "image": "commons-162692819.jpg",
+   "composition": {
+    "sky": 0.17,
+    "building": 0.42,
+    "water": 0.0,
+    "green": 0.15
+   },
+   "edges": 37
+  },
+  {
+   "name": "commons-24521407",
+   "page": "https://commons.wikimedia.org/wiki/File:Public_Housing_%26_MRT,_Commonwealth,_Singapore_(3410344505).jpg",
+   "title": "File:Public Housing & MRT, Commonwealth, Singapore (3410344505).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Public_Housing_%26_MRT%2C_Commonwealth%2C_Singapore_%283410344505%29.jpg/1280px-Public_Housing_%26_MRT%2C_Commonwealth%2C_Singapore_%283410344505%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.300491,
+   "lon": 103.801424,
+   "license": "CC BY 2.0",
+   "author": "yeowatzup",
+   "image": "commons-24521407.jpg",
+   "composition": {
+    "sky": 0.55,
+    "building": 0.45,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 24
+  },
+  {
+   "name": "commons-61959088",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_of_Singapore_(36715214386)_(2).jpg",
+   "title": "File:Aerial of Singapore (36715214386) (2).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Aerial_of_Singapore_%2836715214386%29_%282%29.jpg/1280px-Aerial_of_Singapore_%2836715214386%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.279961,
+   "lon": 103.859922,
+   "license": "CC BY 2.0",
+   "author": "dronepicr",
+   "image": "commons-61959088.jpg",
+   "composition": {
+    "sky": 0.47,
+    "building": 0.36,
+    "water": 0.11,
+    "green": 0.01
+   },
+   "edges": 39
+  },
+  {
+   "name": "commons-71672772",
+   "page": "https://commons.wikimedia.org/wiki/File:Singapore_skyline_and_Merlion_night_20170306.jpg",
+   "title": "File:Singapore skyline and Merlion night 20170306.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Singapore_skyline_and_Merlion_night_20170306.jpg/1280px-Singapore_skyline_and_Merlion_night_20170306.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.352083,
+   "lon": 103.819836,
+   "license": "CC BY 3.0",
+   "author": "Jorge Cortell",
+   "image": "commons-71672772.jpg",
+   "composition": {
+    "sky": 0.36,
+    "building": 0.36,
+    "water": 0.0,
+    "green": 0.07
+   },
+   "edges": 9
+  },
+  {
+   "name": "commons-195486031",
+   "page": "https://commons.wikimedia.org/wiki/File:SPorts_Arena_and_Singtel_Tower.jpg",
+   "title": "File:SPorts Arena and Singtel Tower.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/SPorts_Arena_and_Singtel_Tower.jpg/1280px-SPorts_Arena_and_Singtel_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.310159,
+   "lon": 103.77779,
+   "license": "CC BY-SA 4.0",
+   "author": "BenTanXiaoMing",
+   "image": "commons-195486031.jpg",
+   "composition": {
+    "sky": 0.47,
+    "building": 0.34,
+    "water": 0.0,
+    "green": 0.19
+   },
+   "edges": 33
+  },
+  {
+   "name": "commons-24065988",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_of_Housing_and_Development_Board_flats_in_Singapore_decorated_with_national_flags_-_20090808.jpg",
+   "title": "File:Block of Housing and Development Board flats in Singapore decorated with national flags - 20090808.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Block_of_Housing_and_Development_Board_flats_in_Singapore_decorated_with_national_flags_-_20090808.jpg/1280px-Block_of_Housing_and_Development_Board_flats_in_Singapore_decorated_with_national_flags_-_20090808.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.349444,
+   "lon": 103.743611,
+   "license": "CC BY 2.0",
+   "author": "Qi Wei Fong from Singapore.",
+   "image": "commons-24065988.jpg",
+   "composition": {
+    "sky": 0.36,
+    "building": 0.64,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 13
+  },
+  {
+   "name": "commons-159894804",
+   "page": "https://commons.wikimedia.org/wiki/File:Yew_Tee_Town_Centre.jpg",
+   "title": "File:Yew Tee Town Centre.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Yew_Tee_Town_Centre.jpg/1280px-Yew_Tee_Town_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.399162,
+   "lon": 103.747141,
+   "license": "CC BY-SA 4.0",
+   "author": "Brhb25",
+   "image": "commons-159894804.jpg",
+   "composition": {
+    "sky": 0.29,
+    "building": 0.44,
+    "water": 0.0,
+    "green": 0.26
+   },
+   "edges": 34
+  },
+  {
+   "name": "commons-195486033",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_864_Jurong_West_St_81.jpg",
+   "title": "File:Block 864 Jurong West St 81.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Block_864_Jurong_West_St_81.jpg/1280px-Block_864_Jurong_West_St_81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.35075,
+   "lon": 103.694488,
+   "license": "CC BY-SA 4.0",
+   "author": "BenTanXiaoMing",
+   "image": "commons-195486033.jpg",
+   "composition": {
+    "sky": 0.43,
+    "building": 0.34,
+    "water": 0.0,
+    "green": 0.18
+   },
+   "edges": 44
+  },
+  {
+   "name": "commons-54122755",
+   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Flats_In_Santosa_Cove,_Singapore_-_panoramio.jpg",
+   "title": "File:Beautiful Flats In Santosa Cove, Singapore - panoramio.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Beautiful_Flats_In_Santosa_Cove%2C_Singapore_-_panoramio.jpg/1280px-Beautiful_Flats_In_Santosa_Cove%2C_Singapore_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.246678,
+   "lon": 103.84449,
+   "license": "CC BY-SA 3.0",
+   "author": "Anil Kaushik",
+   "image": "commons-54122755.jpg",
+   "composition": {
+    "sky": 0.17,
+    "building": 0.38,
+    "water": 0.0,
+    "green": 0.25
+   },
+   "edges": 32
+  },
+  {
+   "name": "commons-125055419",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_108_Teck_Whye_Lane.jpg",
+   "title": "File:Block 108 Teck Whye Lane.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Block_108_Teck_Whye_Lane.jpg/1280px-Block_108_Teck_Whye_Lane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.378508,
+   "lon": 103.752594,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-125055419.jpg",
+   "composition": {
+    "sky": 0.23,
+    "building": 0.43,
+    "water": 0.0,
+    "green": 0.27
+   },
+   "edges": 23
+  },
+  {
+   "name": "commons-148538179",
+   "page": "https://commons.wikimedia.org/wiki/File:Block_718_Woodlands_Avenue_6_14-05-2024.jpg",
+   "title": "File:Block 718 Woodlands Avenue 6 14-05-2024.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Block_718_Woodlands_Avenue_6_14-05-2024.jpg/1280px-Block_718_Woodlands_Avenue_6_14-05-2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.441039,
+   "lon": 103.802178,
+   "license": "CC BY-SA 4.0",
+   "author": "LN9267",
+   "image": "commons-148538179.jpg",
+   "composition": {
+    "sky": 0.3,
+    "building": 0.35,
+    "water": 0.0,
+    "green": 0.08
+   },
+   "edges": 35
+  },
+  {
+   "name": "commons-102396485",
+   "page": "https://commons.wikimedia.org/wiki/File:BLK_114_113_117.jpg",
+   "title": "File:BLK 114 113 117.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/BLK_114_113_117.jpg/1280px-BLK_114_113_117.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.3373,
+   "lon": 103.8627,
+   "license": "CC BY-SA 4.0",
+   "author": "Roy Zuo",
+   "image": "commons-102396485.jpg",
+   "composition": {
+    "sky": 0.25,
+    "building": 0.62,
+    "water": 0.0,
+    "green": 0.13
+   },
+   "edges": 36
+  },
+  {
+   "name": "commons-144802633",
+   "page": "https://commons.wikimedia.org/wiki/File:View_across_Upper_Bukit_Timah_Road_from_Beauty_World_MRT_station.jpg",
+   "title": "File:View across Upper Bukit Timah Road from Beauty World MRT station.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/View_across_Upper_Bukit_Timah_Road_from_Beauty_World_MRT_station.jpg/1280px-View_across_Upper_Bukit_Timah_Road_from_Beauty_World_MRT_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.34287,
+   "lon": 103.77578,
+   "license": "CC BY-SA 4.0",
+   "author": "Daniel Case; cropped and edited prior to upload",
+   "image": "commons-144802633.jpg",
+   "composition": {
+    "sky": 0.15,
+    "building": 0.37,
+    "water": 0.0,
+    "green": 0.16
+   },
+   "edges": 27
+  },
+  {
+   "name": "commons-71278228",
+   "page": "https://commons.wikimedia.org/wiki/File:View_over_Pasir_Ris_apartments_Blk_253.jpg",
+   "title": "File:View over Pasir Ris apartments Blk 253.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/View_over_Pasir_Ris_apartments_Blk_253.jpg/1280px-View_over_Pasir_Ris_apartments_Blk_253.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.368056,
+   "lon": 103.962778,
+   "license": "CC BY-SA 4.0",
+   "author": "Orderinchaos",
+   "image": "commons-71278228.jpg",
+   "composition": {
+    "sky": 0.27,
+    "building": 0.69,
+    "water": 0.0,
+    "green": 0.05
+   },
+   "edges": 53
+  },
+  {
+   "name": "commons-139902871",
+   "page": "https://commons.wikimedia.org/wiki/File:Singapore_skyline_at_blue_hour.jpg",
+   "title": "File:Singapore skyline at blue hour.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Singapore_skyline_at_blue_hour.jpg/1280px-Singapore_skyline_at_blue_hour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.286751,
+   "lon": 103.870071,
+   "license": "CC BY-SA 2.0",
+   "author": "Nicolas Lannuzel",
+   "image": "commons-139902871.jpg",
+   "composition": {
+    "sky": 0.25,
+    "building": 0.24,
+    "water": 0.51,
+    "green": 0.0
+   },
+   "edges": 56
+  },
+  {
+   "name": "commons-113479800",
+   "page": "https://commons.wikimedia.org/wiki/File:Drain_and_footpath_running_alongside_Tuas_Road_with_view_of_Tuas_Viaduct_and_MRT_track.jpg",
+   "title": "File:Drain and footpath running alongside Tuas Road with view of Tuas Viaduct and MRT track.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Drain_and_footpath_running_alongside_Tuas_Road_with_view_of_Tuas_Viaduct_and_MRT_track.jpg/1280px-Drain_and_footpath_running_alongside_Tuas_Road_with_view_of_Tuas_Viaduct_and_MRT_track.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.314625,
+   "lon": 103.656425,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-113479800.jpg",
+   "composition": {
+    "sky": 0.32,
+    "building": 0.39,
+    "water": 0.01,
+    "green": 0.15
+   },
+   "edges": 42
+  },
+  {
+   "name": "commons-39089523",
+   "page": "https://commons.wikimedia.org/wiki/File:Bukit_Timah_Plaza_and_Sherwood_Towers,_Singapore_-_20150318-03.jpg",
+   "title": "File:Bukit Timah Plaza and Sherwood Towers, Singapore - 20150318-03.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Bukit_Timah_Plaza_and_Sherwood_Towers%2C_Singapore_-_20150318-03.jpg/1280px-Bukit_Timah_Plaza_and_Sherwood_Towers%2C_Singapore_-_20150318-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.338119,
+   "lon": 103.778917,
+   "license": "CC BY-SA 4.0",
+   "author": "Jacklee",
+   "image": "commons-39089523.jpg",
+   "composition": {
+    "sky": 0.13,
+    "building": 0.87,
+    "water": 0.0,
+    "green": 0.0
+   },
+   "edges": 16
+  },
+  {
+   "name": "commons-148875675",
+   "page": "https://commons.wikimedia.org/wiki/File:Tengah_Singapore_HDB_20240529_150433.jpg",
+   "title": "File:Tengah Singapore HDB 20240529 150433.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tengah_Singapore_HDB_20240529_150433.jpg/1280px-Tengah_Singapore_HDB_20240529_150433.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.3605,
+   "lon": 103.729468,
+   "license": "CC BY-SA 4.0",
+   "author": "ZKang123",
+   "image": "commons-148875675.jpg",
+   "composition": {
+    "sky": 0.1,
+    "building": 0.54,
+    "water": 0.0,
+    "green": 0.22
+   },
+   "edges": 44
+  },
+  {
+   "name": "commons-120354304",
+   "page": "https://commons.wikimedia.org/wiki/File:Unnamed_park_in_Sengkang_within_Fernvale_Vista_II_HDB_development_-_2022-04-30.jpg",
+   "title": "File:Unnamed park in Sengkang within Fernvale Vista II HDB development - 2022-04-30.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Unnamed_park_in_Sengkang_within_Fernvale_Vista_II_HDB_development_-_2022-04-30.jpg/1280px-Unnamed_park_in_Sengkang_within_Fernvale_Vista_II_HDB_development_-_2022-04-30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.391328,
+   "lon": 103.8749,
+   "license": "CC BY-SA 4.0",
+   "author": "Wzhkevin",
+   "image": "commons-120354304.jpg",
+   "composition": {
+    "sky": 0.11,
+    "building": 0.49,
+    "water": 0.0,
+    "green": 0.37
+   },
+   "edges": 54
+  },
+  {
+   "name": "commons-64147072",
+   "page": "https://commons.wikimedia.org/wiki/File:Flats_5_(31776232680).jpg",
+   "title": "File:Flats 5 (31776232680).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Flats_5_%2831776232680%29.jpg/1280px-Flats_5_%2831776232680%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "lat": 1.369679,
+   "lon": 103.789367,
+   "license": "CC BY 2.0",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "image": "commons-64147072.jpg",
+   "composition": {
+    "sky": 0.27,
+    "building": 0.59,
+    "water": 0.0,
+    "green": 0.14
+   },
+   "edges": 44
+  }
+ ]
+}
