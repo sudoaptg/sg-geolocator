@@ -1,0 +1,46 @@
+name: Place index + Commons views
+
+# Appends the Commons photos (MegaLoc descriptors from the latest areaclf-* release) to the
+# latest MegaLoc place index and publishes places-megaloc-commons-<stamp>. The locate
+# workflows pick the newest places-megaloc* release, so they use it from then on; the Commons
+# benchmark skips it and builds its own copy with the benchmark cases held out.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install numpy && pip install -e . --no-deps
+      - name: Merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rels=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name')
+          p=$(echo "$rels" | grep '^places-megaloc-' | grep -v commons | head -1)
+          c=$(echo "$rels" | grep '^areaclf-' | head -1)
+          gh release download "$p" --pattern places.npz --output base.npz
+          gh release download "$c" --pattern commons-megaloc.npz
+          sg-geolocate add-photos base.npz commons-megaloc.npz --out places.npz
+          echo "BASE=$p" >> $GITHUB_ENV; echo "COMMONS=$c" >> $GITHUB_ENV
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="places-megaloc-commons-$(date -u +%Y%m%d-%H%M)"
+          cat > notes.md <<NOTES
+          MegaLoc place index $BASE plus the Commons photos of $COMMONS (high-floor, estate and skyline views).
+          On the Commons benchmark (cases held out) the first guess improved from 4% / 13% / 38% within
+          200 m / 1 km / 5 km (median 8.2 km) to 9% / 18% / 44% (median 6.7 km).
+          Imagery © Mapillary contributors (CC BY-SA 4.0) and Wikimedia Commons contributors (free licences,
+          see each file page). Only descriptors and ids are published.
+          NOTES
+          gh release create "$tag" places.npz --title "$tag" --notes-file notes.md

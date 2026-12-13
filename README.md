@@ -130,6 +130,18 @@ misread last character that is really a block letter (`5968` for `596B`) is chec
 against the HDB block list. Two stacked numbers on blocks of the same street (`596D`,
 `596B`) confirm each other. This takes about a second per photo.
 
+### Commons views in the place index
+
+The Mapillary references are street-level, so high-floor and skyline photos had little to match.
+`scripts/area_eval.py` (workflow *Area classifier from Commons views*) embedded ~25k geotagged
+Commons photos of Singapore and compared area guessers on the Commons benchmark (each case photo
+and its uploader's photos within 2 km held out). Retraining the area classifier with them barely
+helped (12% within 1 km); matching against them with MegaLoc did (19% within 1 km, 12% within 200 m).
+`sg-geolocate add-photos` appends them to the place index; workflow *Place index + Commons views*
+publishes `places-megaloc-commons-*`, which the locate workflows now use. Full pipeline on the 55
+Commons cases, first guess: 4% / 13% / 38% within 200 m / 1 km / 5 km (median 8.2 km) before,
+**9% / 18% / 44% (median 6.7 km)** after.
+
 ### Island-wide search (experimental) and the Commons benchmark
 
 `island-search` tries many candidate areas instead of one first guess (the map matcher's
