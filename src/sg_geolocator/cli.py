@@ -48,6 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     mg.add_argument("--out", default="index.npz")
     mg.add_argument("--pca", type=int, help="Shrink descriptors to this many principal components (e.g. 1024 for MegaLoc)")
 
+    ad = sub.add_parser("add-photos", help="Append photos embedded with the same model (e.g. Commons) to an index")
+    ad.add_argument("index")
+    ad.add_argument("extra", help="Raw descriptors, e.g. commons-megaloc.npz")
+    ad.add_argument("--exclude-cases", help="Benchmark cases JSON: hold out each case photo and its uploader's photos within 2 km")
+    ad.add_argument("--out", required=True)
+
     g = sub.add_parser("train-geocell", help="Train the area classifier on all photos of an index")
     g.add_argument("index")
     g.add_argument("--cell", type=float, default=0.01, help="Cell size in degrees (0.01 is about 1.1 km)")
@@ -284,6 +290,15 @@ def main(argv: list[str] | None = None) -> int:
         from .retrieval import merge_indexes
 
         print(f"Merged {merge_indexes(args.parts, args.out, pca_dims=args.pca)} photos -> {args.out}")
+        return 0
+
+    if args.cmd == "add-photos":
+        import json
+
+        from .retrieval import add_photos
+
+        cases = json.load(open(args.exclude_cases))["cases"] if args.exclude_cases else None
+        print(f"Added {add_photos(args.index, args.extra, args.out, cases=cases)} photos -> {args.out}")
         return 0
 
     if args.cmd == "train-geocell":

@@ -66,3 +66,25 @@ def test_commons_benchmark_selection():
     assert commons.benchmark_candidates(found) == [1, 3]
     recs = [{"name": str(i), "lat": 1.30 + (i % 3) * 0.002, "lon": 103.80} for i in range(9)]  # all in one 1 km cell
     assert len(commons.spread(recs, 5)) == 1
+
+
+def test_add_photos_holds_out_benchmark_neighbours(tmp_path):
+    import numpy as np
+
+    from sg_geolocator.retrieval import RetrievalIndex, add_photos
+
+    rng = np.random.default_rng(0)
+    comps = np.linalg.qr(rng.normal(size=(16, 4)))[0].astype(np.float32)
+    np.savez(tmp_path / "a.npz", embeddings=rng.normal(size=(3, 4)).astype(np.float16), coords=np.zeros((3, 2)),
+             sequences=np.array(["s"] * 3), paths=np.array(["m1", "m2", "m3"]), model="x",
+             pca_mean=np.zeros(16, np.float32), pca_components=comps)
+    np.savez(tmp_path / "b.npz", embeddings=rng.normal(size=(4, 16)).astype(np.float16),
+             coords=np.array([[1.30, 103.8], [1.301, 103.8], [1.40, 103.9], [1.30, 103.8]]),
+             sequences=np.array(["u1", "u1", "u1", "u2"]), paths=np.array(["commons:1", "commons:2", "commons:3", "commons:4"]),
+             model="x")
+    cases = [{"name": "commons-1", "lat": 1.30, "lon": 103.8}]
+    n = add_photos(tmp_path / "a.npz", tmp_path / "b.npz", tmp_path / "c.npz", cases=cases, log=lambda *_: None)
+    assert n == 2  # the case photo and the same uploader's photo 110 m away are held out
+    idx = RetrievalIndex(tmp_path / "c.npz")
+    assert idx.embeddings.shape == (5, 4) and idx.pca is not None
+    assert list(np.load(tmp_path / "c.npz")["paths"][-2:]) == ["commons:3", "commons:4"]

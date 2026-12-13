@@ -17,6 +17,10 @@ on:
       shards:
         description: "Parallel evaluation jobs"
         default: "8"
+      commons_places:
+        description: "Add Commons photos (MegaLoc, latest areaclf release) to the place index, benchmark cases held out"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -113,7 +117,7 @@ jobs:
           for t in tags:  # newest first
               assets = {a["name"] for a in json.loads(subprocess.check_output(["gh", "release", "view", t, "--json", "assets"]))["assets"]}
               for name in [n for n, v in want.items() if v is None and n in assets
-                           and (n != "places.npz" or t.startswith("places-megaloc"))]:
+                           and (n != "places.npz" or (t.startswith("places-megaloc") and "commons" not in t))]:
                   subprocess.check_call(["gh", "release", "download", t, "--pattern", name, "--clobber"])
                   want[name] = t
           t = next(x for p in ("area-sgplan3-", "area-sgplan2-") for x in tags if x.startswith(p))
@@ -121,6 +125,15 @@ jobs:
           print(json.dumps(want, indent=1))
           PY
           mkdir -p ~/.cache/sg_geolocator && cp place_names.json.gz ~/.cache/sg_geolocator/
+      - name: Add Commons photos to the place index (benchmark cases held out)
+        if: ${{ inputs.commons_places }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '[.[].tag_name|select(startswith("areaclf-"))][0]')
+          gh release download "$t" --pattern commons-megaloc.npz --clobber
+          sg-geolocate add-photos places.npz commons-megaloc.npz --exclude-cases benchmarks/commons_cases.json --out places-c.npz
+          mv places-c.npz places.npz && rm commons-megaloc.npz
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -161,8 +174,9 @@ jobs:
         run: |
           stamp=$(date -u +%Y%m%d-%H%M)
           mkdir -p benchmarks/runs
-          cat part-*.jsonl > "benchmarks/runs/commons-island-$stamp.jsonl"
-          python scripts/island_report.py "benchmarks/runs/commons-island-$stamp.jsonl" >> "$GITHUB_STEP_SUMMARY"
+          f="benchmarks/runs/commons-island-$stamp${{ inputs.commons_places && '-commonsplaces' || '' }}.jsonl"
+          cat part-*.jsonl > "$f"
+          python scripts/island_report.py "$f" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmarks/runs

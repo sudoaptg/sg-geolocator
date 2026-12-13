@@ -109,6 +109,50 @@ def merge_indexes(parts: list[str | Path], out: str | Path, pca_dims: int | None
     return sum(len(d["coords"]) for d in loaded)
 
 
+def leaky_rows(paths, users, coords, cases, radius_km: float = 2.0) -> np.ndarray:
+    """Mask of gallery rows a benchmark must not see: each case photo itself (path ending in
+    its Commons page id) and every photo by the same uploader within `radius_km` of a case.
+    One person's photos of one place are near-duplicates, so leaving them in flatters the score."""
+    paths = np.asarray(paths).astype(str)
+    users = np.asarray(users).astype(str)
+    coords = np.asarray(coords, dtype=np.float64)
+    pid = np.array([p.split(":")[-1] for p in paths])
+    cos = np.cos(np.radians(1.35))
+    bad = np.zeros(len(paths), bool)
+    for c in cases:
+        cid = str(c.get("name", "")).split("-")[-1]
+        own = pid == cid
+        who = set(users[own]) | ({str(c["author"])} if c.get("author") else set())
+        near = np.hypot((coords[:, 0] - c["lat"]) * 111.0, (coords[:, 1] - c["lon"]) * 111.0 * cos) <= radius_km
+        bad |= own | (np.isin(users, list(who)) & near)
+    return bad
+
+
+def add_photos(index: str | Path, extra: str | Path, out: str | Path, cases=None, log=print) -> int:
+    """Append the photos of `extra` (same model, raw descriptors) to `index`, projected with the
+    index's PCA when it has one. With `cases` (benchmark cases), leaky rows of `extra` are dropped."""
+    a, b = np.load(index), np.load(extra)
+    if str(a["model"]) != str(b["model"]):
+        raise ValueError(f"Different models: {a['model']} vs {b['model']}")
+    keep = np.ones(len(b["coords"]), bool)
+    if cases:
+        keep = ~leaky_rows(b["paths"], b["sequences"], b["coords"], cases)
+        log(f"  held out {int((~keep).sum())} photos near the {len(cases)} benchmark cases")
+    emb = b["embeddings"][keep]
+    pca = {k: a[k] for k in ("pca_mean", "pca_components") if k in a}
+    if pca:
+        emb = project(emb, pca["pca_mean"], pca["pca_components"])
+    np.savez(
+        out,
+        embeddings=np.concatenate([a["embeddings"], emb.astype(a["embeddings"].dtype)]),
+        coords=np.concatenate([a["coords"], b["coords"][keep].astype(a["coords"].dtype)]),
+        sequences=np.concatenate([np.asarray(a["sequences"]).astype(str), np.asarray(b["sequences"])[keep].astype(str)]),
+        paths=np.concatenate([np.asarray(a["paths"]).astype(str), np.asarray(b["paths"])[keep].astype(str)]),
+        model=a["model"], offset=np.asarray(0), **pca,
+    )
+    return int(keep.sum())
+
+
 def fit_pca(chunks, dims: int, sample: int = 50_000, seed: int = 0):
     """(mean, components [D x dims], share of variance kept) from a random sample of rows."""
     rng = np.random.default_rng(seed)
