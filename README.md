@@ -130,6 +130,19 @@ misread last character that is really a block letter (`5968` for `596B`) is chec
 against the HDB block list. Two stacked numbers on blocks of the same street (`596D`,
 `596B`) confirm each other. This takes about a second per photo.
 
+### Island-wide search (experimental) and the Commons benchmark
+
+`island-search` tries many candidate areas instead of one first guess (the map matcher's
+best blocks, the places of the photo's nearest place-index matches), drops areas that can't
+show what the photo shows, and scores each with the plan-view edge match and the skyline.
+The **Commons benchmark** workflow measures it on 55 geotagged Wikimedia Commons views of
+estates and skylines (`benchmarks/commons_cases.json`, links only). With no clue at all, the
+pipeline's first guess is within 1 km for 13% of them (median 8 km). The true place is among
+the candidate areas for 55%, but the geometric scores can't pick it out: ranked by edges
+alone the true area came first for 0%, and no mix beat the first stage's own ranking (9%
+first, 15% top 3). Outlines of HDB estates are too alike across towns; telling the area
+apart needs a clue about what the scene is.
+
 ### Map data: HDB blocks and building heights
 
 `enrich-plan` (workflow **Enrich plan map**) adds to the island-wide plan map:

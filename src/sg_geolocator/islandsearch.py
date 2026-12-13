@@ -28,7 +28,13 @@ from .plan2d import to_xy
 
 BLOCK_DEG = 0.004  # ~450 m: one map-matcher candidate per block
 MIN_SEP_M = 400.0  # candidates closer than this are merged
-PRIOR_WEIGHT = 0.02  # score units per unit of log prior (tuned on the Commons benchmark)
+# Commons benchmark (55 geotagged estate/skyline views, Dec 2026): the true place is among the
+# candidate areas (within 500 m) for 55% of photos, but neither the edge margin nor the
+# skyline fit picks it out: ranked by edges alone it came first for 0%, by the first stage's
+# prior alone for 9%, and every mix did no better than the prior. So the prior dominates
+# here and the geometric scores only break near-ties; picking the area needs a clue about
+# what the scene is (signs, a landmark, a person's or a vision model's area hint).
+PRIOR_WEIGHT = 0.2
 
 
 @dataclass
