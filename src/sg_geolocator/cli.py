@@ -187,6 +187,20 @@ def main(argv: list[str] | None = None) -> int:
     bt = sub.add_parser("build-transit", help="Bus routes, MRT/LRT tracks and stations from the OSM extract")
     bt.add_argument("--out", default="transit.json.gz")
 
+    isl = sub.add_parser("island-search", help="Rank areas island-wide for a photo with no clue (plan-view margin + first stage)")
+    isl.add_argument("images", nargs="+")
+    isl.add_argument("--index")
+    isl.add_argument("--geocell")
+    isl.add_argument("--places")
+    isl.add_argument("--map")
+    isl.add_argument("--buildings", required=True)
+    isl.add_argument("--plan", help="plan map (for the water/greenery checks)")
+    isl.add_argument("--transit", help="transit.json.gz (for the rail viaduct check)")
+    isl.add_argument("--truth", help="lat,lon of the true spot (benchmark report); with several images use --cases")
+    isl.add_argument("--cases", help="JSON list of {name, image, lat, lon}: run each (images = folder of the photos)")
+    isl.add_argument("--shard", help="i/n: only every n-th case starting at i")
+    isl.add_argument("--out", help="write one JSON line per photo here")
+
     ep = sub.add_parser("enrich-plan", help="Add HDB block data and outside height estimates to a plan map")
     ep.add_argument("--plan", required=True, help="export-area file (e.g. the island-wide sgplan)")
     ep.add_argument("--hdb-blocks", help="HDB Existing Building GeoJSON(.gz) from data.gov.sg")
@@ -615,6 +629,52 @@ def main(argv: list[str] | None = None) -> int:
                         f.write(chunk)
         transit.save(transit.extract(pbf), args.out)
         print(f"transit -> {args.out}")
+        return 0
+
+    if args.cmd == "island-search":
+        from pathlib import Path
+
+        from . import islandsearch, raster
+        from .pipeline import Geolocator
+        from .skyline import Buildings
+
+        geo = Geolocator(index_path=args.index, use_exif=False, geocell_path=args.geocell, places_path=args.places,
+                         map_path=args.map)
+        b = Buildings.load(args.buildings)
+        plan = raster.Plan.load(args.plan) if args.plan else None
+        tr = None
+        if args.transit:
+            from . import transit as transit_mod
+
+            tr = transit_mod.load(args.transit)
+        if args.cases:
+            cases = json.loads(Path(args.cases).read_text())
+            cases = cases.get("cases", cases) if isinstance(cases, dict) else cases
+            if args.shard:
+                i, n = (int(x) for x in args.shard.split("/"))
+                cases = cases[i::n]
+            jobs = [(str(Path(args.images[0]) / c["image"]), (c["lat"], c["lon"]), c.get("name", c["image"])) for c in cases]
+        else:
+            truth = tuple(float(x) for x in args.truth.split(",")) if args.truth else None
+            jobs = [(p, truth, Path(p).name) for p in args.images]
+        fh = open(args.out, "a") if args.out else None
+        for path, truth, name in jobs:
+            if not Path(path).exists():
+                print(f"{name}: missing {path}", file=sys.stderr)
+                continue
+            import time
+
+            t = time.time()
+            try:
+                r = islandsearch.island_search(path, geo, b, plan, tr, truth, log=lambda m: print(m, file=sys.stderr))
+            except Exception as exc:  # one bad photo must not stop a benchmark shard
+                r = {"image": path, "error": f"{type(exc).__name__}: {exc}"}
+            r["name"], r["seconds"] = name, round(time.time() - t)
+            line = json.dumps(r)
+            print(line, flush=True)
+            if fh:
+                fh.write(line + "\n")
+                fh.flush()
         return 0
 
     if args.cmd == "enrich-plan":

@@ -100,3 +100,70 @@ def records(found: dict[int, dict], log=print, s: requests.Session | None = None
         time.sleep(0.05)
     log(f"Commons: {len(out)} photos (JPEG) to embed")
     return out
+
+
+# --------------------------------------------------------------------------- benchmark photos
+
+# Titles that suggest an outdoor view of an estate, blocks or a skyline (the kind of photo
+# people send), and titles that suggest something else (an interior, food, a close-up).
+VIEW_WORDS = ("view", "hdb", "block", "blk", "flat", "estate", "skyline", "housing", "storey", "rooftop", "aerial",
+              "apartment", "condominium", "condo", "residential", "tower", "precinct", "neighbourhood", "town centre")
+SKIP_WORDS = ("interior", "inside", "food", "dish", "menu", "museum", "exhibit", "painting", "portrait", "logo", "map",
+              "diagram", "plaque", "statue", "sign", "poster", "lobby", "toilet", "platform", "train", "bus ", "car ",
+              "night market", "festival", "ceremony", "people", "crowd", "bird", "insect", "flower", "tree", "plant")
+
+
+def benchmark_candidates(found: dict[int, dict]) -> list[int]:
+    """Page ids whose title reads like an outdoor estate/skyline view."""
+    out = []
+    for pid, f in found.items():
+        t = f["title"].lower().replace("_", " ")
+        if any(w in t for w in VIEW_WORDS) and not any(w in t for w in SKIP_WORDS):
+            out.append(pid)
+    return sorted(out)
+
+
+def benchmark_details(found: dict[int, dict], pageids: list[int], width: int = 1024, log=print,
+                      s: requests.Session | None = None) -> list[dict]:
+    """Thumbnail URL, licence and author for each page (JPEG photos only)."""
+    import re
+
+    s = s or session()
+    out = []
+    for i in range(0, len(pageids), 50):
+        batch = pageids[i: i + 50]
+        r = s.get(API, params={"action": "query", "pageids": "|".join(map(str, batch)), "prop": "imageinfo",
+                               "iiprop": "url|mime|extmetadata", "iiurlwidth": width, "format": "json"}, timeout=60)
+        r.raise_for_status()
+        for pid, page in r.json().get("query", {}).get("pages", {}).items():
+            info = (page.get("imageinfo") or [{}])[0]
+            if info.get("mime") != "image/jpeg" or not info.get("thumburl"):
+                continue
+            meta = info.get("extmetadata") or {}
+            clean = lambda k: re.sub(r"<[^>]+>", "", (meta.get(k) or {}).get("value", "")).strip()[:120]
+            f = found[int(pid)]
+            out.append({"name": f"commons-{pid}", "page": info.get("descriptionurl", ""), "title": f["title"],
+                        "url": info["thumburl"], "lat": round(f["lat"], 6), "lon": round(f["lon"], 6),
+                        "license": clean("LicenseShortName"), "author": clean("Artist")})
+        time.sleep(0.05)
+    log(f"Commons: details for {len(out)} benchmark candidates")
+    return out
+
+
+def spread(recs: list[dict], n: int, cell_deg: float = 0.01, seed: int = 0) -> list[dict]:
+    """Up to `n` records, at most one per ~1 km cell, cells in random order (so the benchmark
+    covers the whole island instead of the most photographed corner)."""
+    import random
+
+    by_cell: dict = {}
+    for r in recs:
+        by_cell.setdefault((int(r["lat"] / cell_deg), int(r["lon"] / cell_deg)), []).append(r)
+    rng = random.Random(seed)
+    cells = sorted(by_cell)
+    rng.shuffle(cells)
+    out = []
+    for cell in cells:
+        out.append(rng.choice(by_cell[cell]))
+        if len(out) == n:
+            break
+    return out

@@ -1,0 +1,169 @@
+name: Commons benchmark (island-wide search)
+
+# Geotagged Wikimedia Commons views of estates and skylines, located with no hint: the
+# pipeline's first guess vs the island-wide search (many candidate areas, scene checks,
+# coarse plan-view search in each). Cases are built once (benchmarks/commons_cases.json,
+# links only) and reused; results go to the summary and benchmarks/runs/.
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild_cases:
+        description: "Search Commons again and rebuild benchmarks/commons_cases.json"
+        type: boolean
+        default: false
+      n:
+        description: "Number of cases when rebuilding"
+        default: "60"
+      shards:
+        description: "Parallel evaluation jobs"
+        default: "8"
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      shards: ${{ steps.s.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+      - name: Build cases (Commons search + filters)
+        if: ${{ inputs.rebuild_cases || hashFiles('benchmarks/commons_cases.json') == '' }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            url=$(curl -fsSL --retry 3 --retry-all-errors https://www.geoboundaries.org/api/current/gbOpen/SGP/ADM0/ \
+                  | python -c "import json,sys; print(json.load(sys.stdin)['simplifiedGeometryGeoJSON'])") \
+              && curl -fsSL --retry 3 --retry-all-errors "$url" -o sg_boundary.geojson && break
+            sleep $((i * 30))
+          done
+          extra=""; [ -s sg_boundary.geojson ] && extra="--boundary sg_boundary.geojson"
+          python scripts/commons_cases.py $extra --images commons_images --out benchmarks/commons_cases.json --n ${{ inputs.n }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/commons_cases.json
+          git diff --cached --quiet || (git commit -m "Commons benchmark cases" && git pull --rebase -q && git push)
+      - name: Download case photos
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from sg_geolocator import commons
+          s = commons.session()
+          d = Path("commons_images"); d.mkdir(exist_ok=True)
+          for c in json.load(open("benchmarks/commons_cases.json"))["cases"]:
+              p = d / c["image"]
+              if not p.exists():
+                  r = s.get(c["url"], timeout=60)
+                  if r.status_code == 200:
+                      p.write_bytes(r.content)
+          print(len(list(d.iterdir())), "photos")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commons-images
+          path: commons_images
+          retention-days: 3
+      - id: s
+        run: python3 -c "print('list=' + str(list(range(int('${{ inputs.shards }}')))))" >> "$GITHUB_OUTPUT"
+
+  evaluate:
+    needs: cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.cases.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # the cases may have just been committed by the job above
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: commons-images
+          path: commons_images
+      - name: Download indexes and map data (latest releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          tags = [t["tagName"] for t in json.loads(subprocess.check_output(["gh", "release", "list", "--limit", "80", "--json", "tagName"]))]
+          want = {"index.npz": None, "geocell.npz": None, "places.npz": None, "mapmatch.npz": None, "buildings.npz": None,
+                  "place_names.json.gz": None, "transit.json.gz": None}
+          for t in tags:  # newest first
+              assets = {a["name"] for a in json.loads(subprocess.check_output(["gh", "release", "view", t, "--json", "assets"]))["assets"]}
+              for name in [n for n, v in want.items() if v is None and n in assets
+                           and (n != "places.npz" or t.startswith("places-megaloc"))]:
+                  subprocess.check_call(["gh", "release", "download", t, "--pattern", name, "--clobber"])
+                  want[name] = t
+          t = next(x for p in ("area-sgplan3-", "area-sgplan2-") for x in tags if x.startswith(p))
+          subprocess.check_call(["gh", "release", "download", t, "--pattern", "area.json.gz", "--output", "sgplan.json.gz", "--clobber"])
+          print(json.dumps(want, indent=1))
+          PY
+          mkdir -p ~/.cache/sg_geolocator && cp place_names.json.gz ~/.cache/sg_geolocator/
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch
+          key: torch-hub-megaloc-v1
+      - name: Island-wide search, shard ${{ matrix.shard }}
+        run: |
+          sg-geolocate island-search commons_images --cases benchmarks/commons_cases.json \
+            --shard ${{ matrix.shard }}/${{ inputs.shards }} --index index.npz --geocell geocell.npz --places places.npz \
+            --map mapmatch.npz --buildings buildings.npz --plan sgplan.json.gz --transit transit.json.gz \
+            --out part-${{ matrix.shard }}.jsonl > /dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-part-${{ matrix.shard }}
+          path: part-${{ matrix.shard }}.jsonl
+          retention-days: 7
+
+  report:
+    needs: evaluate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: island-part-*
+          merge-multiple: true
+      - name: Summarise
+        run: |
+          stamp=$(date -u +%Y%m%d-%H%M)
+          mkdir -p benchmarks/runs
+          cat part-*.jsonl > "benchmarks/runs/commons-island-$stamp.jsonl"
+          python scripts/island_report.py "benchmarks/runs/commons-island-$stamp.jsonl" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/runs
+          git diff --cached --quiet || (git commit -m "Commons island-search results $stamp" && git pull --rebase -q && git push)
