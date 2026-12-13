@@ -49,8 +49,9 @@ def test_ranking_prefers_edge_margin_then_prior_and_reports_truth():
     b = I.Candidate(1.35, 103.85, 0.1, "map", edge=0.80, typical=0.55)
     a.spot = {"lat": 1.30, "lon": 103.80, "heading": 0, "hfov": 60}
     b.spot = {"lat": 1.3501, "lon": 103.85, "heading": 0, "hfov": 60}
-    ranked = I.rank([a, b])
-    assert ranked[0] is b  # 0.25 margin beats 0.10 even with a lower prior
+    ranked = I.rank([a, b], prior_weight=0.02)
+    assert ranked[0] is b  # with a light prior weight, the 0.25 margin beats 0.10
+    assert I.rank([a, b])[0] is a  # the default follows the first stage (see PRIOR_WEIGHT)
     rep = I.truth_report(ranked, (1.30, 103.8002))
     assert rep["rank_within_500m"] == 2 and rep["top1_error_m"] > 5000
 
