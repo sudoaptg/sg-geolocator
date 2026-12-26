@@ -79,6 +79,16 @@ class Buildings:
             sel = sel[self.ids[sel] != exclude]
         return self.xy[sel] - p, self.heights[sel]
 
+    def addressed_within(self, lat: float, lon: float, radius_m: float) -> "Buildings":
+        """The same buildings, but only those within radius keep their address: a block number
+        or address looked up in the result can't match one elsewhere in Singapore."""
+        import copy
+
+        near = set(self.addressed_near(lat, lon, radius_m))
+        out = copy.copy(self)
+        out.labels = [label if i in near else "" for i, label in enumerate(self.labels)]
+        return out
+
     def addressed_near(self, lat: float, lon: float, radius_m: float) -> list[int]:
         """Ids of buildings with an address that have points within radius."""
         if not self.labels:

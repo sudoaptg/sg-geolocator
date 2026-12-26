@@ -13,6 +13,7 @@ from collections import Counter
 from .geo import Prediction, nearest_landmark
 
 AREAS = 5
+TRUSTED_AREA_M = 2000.0  # refining a given or reliable area: block numbers and signs further away are misreads
 AREA_SEP_M = 1000.0  # one entry per neighbourhood; closer ones only repeat each other
 
 # Counts are from benchmarks/runs/commons-island-20261213-1640-commonsplaces.jsonl.

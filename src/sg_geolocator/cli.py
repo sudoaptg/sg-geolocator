@@ -137,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
     rs.add_argument("--buildings", required=True)
     rs.add_argument("--near", help="lat,lon or a place name to search around (default: the first landmark)")
     rs.add_argument("--radius", type=float, default=250.0, help="Search this many metres around --near")
+    rs.add_argument("--within", type=float, metavar="M", help="--near is trusted: ignore block numbers and signs of places "
+                    "more than M metres from it (default: a block number is looked up island-wide)")
     rs.add_argument("--landmark", action="append", default=[],
                     help="NAME[:left|right|centre]=X: something recognised in the photo and its column X (pixels, or 0-1 "
                          "across). NAME is lat,lon, a building address ('60 Robinson Road') or a place name. Repeatable.")
@@ -509,6 +511,10 @@ def main(argv: list[str] | None = None) -> int:
 
             names = PlaceNames.load(args.names)
         width = Image.open(args.image).width
+        if args.within:
+            if not args.near:
+                raise SystemExit("--within needs --near")
+            b = b.addressed_within(*_resolve_area(args.near, None, names), args.within)
         if args.auto:
             _auto_hints(args, b, names)
         landmarks = [_parse_landmark(t, b, names, width) for t in args.landmark]
@@ -809,8 +815,12 @@ def _refine_with_resect(img, pred, args) -> list:
     import contextlib
     import io
 
+    from .shortlist import TRUSTED_AREA_M, reliability
+
     argv = ["resect", img, "--buildings", args.buildings, "--auto", "--near", f"{pred.lat},{pred.lon}",
             "--radius", "600", "--step", "25", "--top", "3"]  # ~1,800 spots: minutes, not half an hour
+    if reliability(pred.source)[0] != "low":  # don't let a misread number move a trusted area across the island
+        argv += ["--within", str(TRUSTED_AREA_M)]
     if args.plan:
         argv += ["--plan", args.plan, "--render"]
     if args.transit:
@@ -871,6 +881,11 @@ def _auto_hints(args, b, names=None):
         # A sign naming a place (a mall, a school, 珍珠坊 on People's Park Complex) fixes which way
         # the camera faced: use the place as a landmark at the sign's column.
         signs = [(len(t), t, x, hits[0]) for t, (x, _) in texts.items() if len((hits := names.match(t))) == 1]
+        if args.within:
+            from .geo import haversine_km
+
+            at = _resolve_area(args.near, None, names)
+            signs = [s for s in signs if haversine_km(*at, s[3][1], s[3][2]) * 1000 <= args.within]
         if signs:
             _, t, x, (name, lat, lon, _) = max(signs)
             args.landmark.append(f"{lat:.6f},{lon:.6f}={x:.4f}")
@@ -883,7 +898,8 @@ def _auto_hints(args, b, names=None):
     if not args.block and not args.landmark and comp["water"] >= 0.2 and args.plan and not args.near:
         args.render = args.anywhere_water = True
         found.append(f"mostly water ({comp['water']:.0%}): searching every lake/pond/river")
-    elif not args.block and not args.landmark and comp["sky"] < 0.05 and comp["building"] >= 0.5 and args.plan:
+    elif not args.block and not args.landmark and comp["sky"] < 0.05 and comp["building"] >= 0.5 and args.plan \
+            and not args.within:  # the drone search is island-wide
         args.drone = True  # looking down on an estate, no sky: a drone or high oblique view
         found.append(f"no sky, {comp['building']:.0%} buildings: drone view, searching estate layouts")
     if args.render is False and args.plan and not scene.edges_trustworthy(labels):

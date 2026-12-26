@@ -51,3 +51,23 @@ def test_predict_near_skips_the_guess(monkeypatch, capsys):
     for bad in ("Bishan", "1.3", "51.5,0.1"):
         with pytest.raises(SystemExit):
             cli.main(["predict", "x.jpg", "--near", bad])
+
+
+def test_trusted_area_limits_block_numbers():
+    from sg_geolocator.plan2d import block_candidates
+
+    pts = np.array([[1.3578, 103.849], [1.38, 103.77]])
+    b = Buildings(pts, np.full(2, 30.0), np.arange(2), ["Blk 221 Bishan Street 23", "Blk 221 Pending Road"])
+    assert block_candidates(b, "221") == [0, 1]
+    assert block_candidates(b.addressed_within(1.3578, 103.849, 2000), "221") == [0]
+    assert len([x for x in b.labels if x]) == 2  # the shared original is untouched
+
+
+@pytest.mark.parametrize("source,limited", [("given", True), ("place-match", True), ("map-match", False), ("landmark", False)])
+def test_refine_stays_in_a_trusted_area(monkeypatch, source, limited):
+    from argparse import Namespace
+
+    seen = []
+    monkeypatch.setattr(cli, "main", lambda argv: seen.extend(argv))
+    cli._refine_with_resect("x.jpg", Prediction(1.3, 103.8, 0.5, source), Namespace(buildings="b", plan=None, transit=None))
+    assert ("--within" in seen) == limited
