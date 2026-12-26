@@ -60,6 +60,20 @@ The pipeline runs these stages and returns the most confident answer:
 Every prediction reports `lat`, `lon`, a confidence score, which stage produced it, a map link
 and, for text clues, the evidence (e.g. `bus_stop: '83139' -> Opp Telok Kurau Pr Sch, Telok Kurau Rd`).
 
+### Reliability and the shortlist
+
+`predict` reports a `reliability` with each guess, set by the stage that answered, because the
+raw `confidence` numbers are not comparable: on the Commons benchmark exact-spot matches were
+within 1 km for 5 of 7 photos, but area guesses for only 4 of 38 and landmark guesses for 0 of 9,
+whatever their confidence. A `low` guess comes with `areas`: up to 5 likely neighbourhoods at
+least 1 km apart, named by street. One of the 5 is within 1 km of the true place for 45% of the
+55 benchmark photos and within 2 km for 60% (the top one alone: 20% and 29%). If you recognise
+one, search it precisely (or use the `photo` and `near` inputs of the 2D locate workflow):
+
+```bash
+sg-geolocate predict photo.jpg --near 1.3578,103.8490 --refine --buildings buildings.npz --plan sgplan.json.gz
+```
+
 ## Pinning the exact spot (plan view first, height second)
 
 Once the area is known, `resect` works out where the camera stood and which way it faced,

@@ -23,6 +23,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--refine", action="store_true",
                    help="After the guess, run `resect --auto` around it (needs --buildings; --plan / --transit add the "
                         "render and rail checks) and report the refined spot as well")
+    p.add_argument("--near", metavar="LAT,LON", help="Skip the guess and start from here, e.g. an area picked from the "
+                   "shortlist (use with --refine)")
+    p.add_argument("--areas", type=int, default=5, help="Length of the shortlist given with unreliable guesses (0: none)")
     p.add_argument("--plan", help="Plan-view map (sgplan release), for --refine")
     p.add_argument("--transit", help="transit.json.gz, for --refine")
     p.add_argument("--buildings", help="Building heights (.npz) from build-buildings: skyline matching (with --map)")
@@ -236,14 +239,31 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.cmd == "predict":
+        from .geo import Prediction, in_singapore
         from .pipeline import Geolocator
+        from .shortlist import area_name, reliability, shortlist
 
+        near = None
+        if args.near:
+            try:
+                near = tuple(float(x) for x in args.near.split(","))
+            except ValueError:
+                near = ()
+            if len(near) != 2 or not in_singapore(*near):
+                parser.error("--near needs LAT,LON in Singapore, e.g. 1.3578,103.8490")
+            from .skyline import Buildings
+
+            near_name = area_name(*near, Buildings.load(args.buildings) if args.buildings else None)
         geo = Geolocator(index_path=args.index, use_exif=not args.no_exif, use_text=not args.no_text,
                          geocell_path=args.geocell, places_path=args.places, map_path=args.map,
                          buildings_path=args.buildings)
         for img in args.images:
-            pred = geo.predict(img)
+            pred = Prediction(*near, 1.0, "given", near_name) if near else geo.predict(img)
             out = {"image": img, **(pred.as_dict() if pred else {"error": "no prediction"})}
+            if pred:
+                out["reliability"], out["why"] = reliability(pred.source)
+                if out["reliability"] == "low" and args.areas > 0:
+                    out["areas"] = shortlist(img, geo, pred, args.areas)
             if args.refine and pred and args.buildings:
                 out["refined"] = _refine_with_resect(img, pred, args)
             print(json.dumps(out))

@@ -6,6 +6,9 @@ import json
 import math
 import sys
 
+from sg_geolocator.islandsearch import Candidate
+from sg_geolocator.shortlist import pick_areas
+
 M = 111_000.0
 
 
@@ -83,6 +86,14 @@ def main(path):
     print(f"\nTrue place among the candidate areas (within 500 m): {sum(c is not None and c <= 500 for c in cov) / n:.0%}; "
           f"ranked 1st {sum(k == 1 for k in ranks if k) / n:.0%}, top 3 {sum(k <= 3 for k in ranks if k) / n:.0%}, "
           f"top 10 {sum(k <= 10 for k in ranks if k) / n:.0%}. Median time {sorted(r['seconds'] for r in rows)[len(rows) // 2]} s.")
+    print("\n### Shortlist (what `predict` offers: likeliest areas at least 1 km apart)\n\n"
+          "| areas shown | one within 500 m | within 1 km | within 2 km |\n|---|---|---|---|")
+    lists = [pick_areas([Candidate(c["lat"], c["lon"], c["prior"], c["source"]) for c in r.get("all_candidates", [])], 10)
+             for r in ok]
+    for k in (1, 3, 5, 10):
+        hit = [min([dist((c.lat, c.lon), (r["truth"]["lat"], r["truth"]["lon"])) for c in l[:k]], default=1e9)
+               for l, r in zip(lists, ok)]
+        print(f"| {k} | " + " | ".join(f"{sum(h <= m for h in hit) / n:.0%}" for m in (500, 1000, 2000)) + " |")
     print("\n### Prior weight (re-ranked offline)\n\n| weight | within 200 m | within 1 km | within 5 km | median | true area 1st |\n|---|---|---|---|---|---|")
     for w in (None, 0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2):
         errs, rk = reweighted(ok, w)

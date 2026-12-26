@@ -47,6 +47,8 @@ class Geolocator:
         self._places = None
         self._place_embedder = None
         self._clues = None
+        self._scene_emb = (None, None)  # (path, descriptor) of the last photo: reused by the shortlist
+        self._place_emb = (None, None)
 
     def _load_models(self) -> None:
         if self._embedder is not None:
@@ -84,17 +86,27 @@ class Geolocator:
 
             self._clues = ClueLocator()
 
+    def scene_embedding(self, path):
+        if self._scene_emb[0] != str(path):
+            self._scene_emb = (str(path), self._embedder.embed_images([path])[0])
+        return self._scene_emb[1]
+
+    def place_embedding(self, path):
+        """Descriptor in the place index's own space."""
+        if self._place_emb[0] != str(path):
+            self._place_emb = (str(path), self._places.project(self._place_embedder.embed_images([path]))[0])
+        return self._place_emb[1]
+
     def visual(self, path: str | Path) -> Prediction | None:
         """Best guess from how the scene looks: a known landmark, else an exact-spot match
         against the dense place index, else the area classifier, else similar photos."""
         self._load_models()
-        emb = self._embedder.embed_images([path])[0]
+        emb = self.scene_embedding(path)
         landmark = self._landmarks.predict(emb)
         if landmark and landmark.confidence >= LANDMARK_THRESHOLD:
             return landmark
         if self._places is not None:
-            place_emb = self._places.project(self._place_embedder.embed_images([path]))[0]
-            match = self._places.predict(place_emb, k=PLACE_K, method="cluster", radius_km=PLACE_RADIUS_KM)
+            match = self._places.predict(self.place_embedding(path), k=PLACE_K, method="cluster", radius_km=PLACE_RADIUS_KM)
             if match.confidence >= PLACE_THRESHOLD:
                 match.source = "place-match"
                 return match

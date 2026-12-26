@@ -176,7 +176,8 @@ jobs:
           mkdir -p benchmarks/runs
           f="benchmarks/runs/commons-island-$stamp${{ inputs.commons_places && '-commonsplaces' || '' }}.jsonl"
           cat part-*.jsonl > "$f"
-          python scripts/island_report.py "$f" >> "$GITHUB_STEP_SUMMARY"
+          pip install -q numpy pillow requests
+          PYTHONPATH=src python scripts/island_report.py "$f" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmarks/runs

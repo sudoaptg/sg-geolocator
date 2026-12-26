@@ -20,6 +20,12 @@ on:
       places:
         description: "Place index to use: newest release whose tag starts with this"
         default: "places-megaloc"
+      photo:
+        description: "Optional: only this file in the folder"
+        default: ""
+      near:
+        description: "Optional lat,lon of an area picked from the shortlist: search there instead of guessing (use with photo)"
+        default: ""
 
 permissions:
   contents: write
@@ -71,20 +77,26 @@ jobs:
           key: torch-hub-megaloc-v1
       - name: Locate
         if: ${{ inputs.locate }}
+        env:
+          PHOTO: ${{ inputs.photo }}
+          NEAR: ${{ inputs.near }}
         run: |
           shopt -s nullglob nocaseglob
           files=("${{ inputs.folder }}"/*.jpg "${{ inputs.folder }}"/*.jpeg "${{ inputs.folder }}"/*.png "${{ inputs.folder }}"/*.webp)
-          sg-geolocate predict "${files[@]}" --index index.npz --geocell geocell.npz --places places.npz --map mapmatch.npz \
+          [ -n "$PHOTO" ] && files=("${{ inputs.folder }}/$PHOTO")
+          near=(); [ -n "$NEAR" ] && near=(--near "$NEAR")
+          sg-geolocate predict "${files[@]}" "${near[@]}" --index index.npz --geocell geocell.npz --places places.npz --map mapmatch.npz \
             --buildings buildings.npz --plan sgplan.json.gz --transit transit.json.gz --no-exif --refine | grep '^{' > results.jsonl
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
-          print("## Locations\n\n| photo | first guess | refined (2D + render) |\n|---|---|---|")
+          print("## Locations\n\n| photo | first guess | reliability | likely areas | refined around the first guess (2D + render) |\n|---|---|---|---|---|")
           for line in open("results.jsonl"):
               r = json.loads(line)
-              g = f"[{r['label']}]({r['map']}) ({r['confidence']:.0%})" if "lat" in r else r.get("error", "")
+              g = f"[{r['label']}]({r['map']})" if "lat" in r else r.get("error", "")
               ref = "<br>".join(f"[{s.get('block') or ''} {s['lat']:.5f},{s['lon']:.5f}]({s.get('map', '')})"
                                 for s in r.get("refined", [])[:3]) or "–"
-              print(f"| {r['image']} | {g} | {ref} |")
+              areas = "<br>".join(f"{a['rank']}. [{a['name']}]({a['map']}) `{a['lat']},{a['lon']}`" for a in r.get("areas", [])) or "–"
+              print(f"| {r['image']} | {g} | {r.get('reliability', '')} | {areas} | {ref} |")
           PY
       - name: Benchmark
         if: ${{ inputs.benchmark }}

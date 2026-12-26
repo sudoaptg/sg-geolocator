@@ -96,20 +96,21 @@ jobs:
           from sg_geolocator.exif import read_gps
           from sg_geolocator.geo import haversine_km
           print("## Photo locations\n")
-          print("| photo | guess | how | confidence | evidence | actual (photo's GPS) |")
-          print("|---|---|---|---|---|---|")
+          print("| photo | guess | how | reliability | other likely areas | evidence | actual (photo's GPS) |")
+          print("|---|---|---|---|---|---|---|")
           for line in open("results.jsonl"):
               if not line.startswith("{"):  # stray library output on stdout
                   continue
               r = json.loads(line)
               if "error" in r:
-                  print(f"| {r['image']} | – | {r['error']} | | | |")
+                  print(f"| {r['image']} | – | {r['error']} | | | | |")
                   continue
               where = f"[{r['lat']:.5f}, {r['lon']:.5f}]({r['map']})"
               ev = "<br>".join(r.get("evidence", [])) or r.get("label") or ""
+              areas = "<br>".join(f"{a['rank']}. [{a['name']}]({a['map']})" for a in r.get("areas", [])) or "–"
               gps = read_gps(r["image"])
               truth = f"off by **{haversine_km(r['lat'], r['lon'], *gps):.2f} km**" if gps else "no GPS in file"
-              print(f"| {r['image']} | {where} | {r['source']} | {r['confidence']:.0%} | {ev} | {truth} |")
+              print(f"| {r['image']} | {where} | {r['source']} | **{r['reliability']}**: {r['why']} | {areas} | {ev} | {truth} |")
           print("\nGuesses ignore any GPS stored in the photo; it is only used to show the error. "
                 "`text` = read from signs (`text+skyline`: then the exact viewpoint and floor from the outline of nearby blocks); `place-match` = matched to reference photos of the same "
                 "spot (tens of metres); `map-match` = scene compared with map features (school, carpark, "

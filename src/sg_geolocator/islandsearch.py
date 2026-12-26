@@ -215,6 +215,19 @@ def truth_report(ranked: list[Candidate], truth: tuple[float, float], near_m: fl
             "top1_error_m": None if top_err is None else round(top_err, 1)}
 
 
+def first_stage(path, geo, first=None, n_map: int = 40, n_place: int = 20) -> list[Candidate]:
+    """Every distinct area the loaded Geolocator considers possible, its own answer included."""
+    cands = []
+    if geo._map is not None and geo._geocell is not None:
+        emb = geo.scene_embedding(path)
+        cands += map_candidates(geo._map.scores(emb[None, :], geo._geocell)[0], geo._map.cells, n_map)
+    if geo._places is not None:
+        cands += place_candidates(geo._places.embeddings @ geo.place_embedding(path), geo._places.coords, n_place)
+    if first is not None:  # the pipeline's own answer (text clues, landmark, ...) is always a candidate
+        cands.append(Candidate(first.lat, first.lon, max(float(first.confidence), 1e-3), "first:" + first.source))
+    return merge(cands)
+
+
 def island_search(path, geo, buildings, plan=None, transit=None, truth=None, n_map: int = 40, n_place: int = 20,
                   radius_m: float = 300.0, step_m: float = 25.0, refine_top: int = 3, workers: int | None = None,
                   log=None) -> dict:
@@ -228,16 +241,7 @@ def island_search(path, geo, buildings, plan=None, transit=None, truth=None, n_m
     say = log or (lambda *_: None)
     geo._load_models()
     first = geo.predict(path)
-    emb = geo._embedder.embed_images([path])[0]
-    cands = []
-    if geo._map is not None:
-        cands += map_candidates(geo._map.scores(emb[None, :], geo._geocell)[0], geo._map.cells, n_map)
-    if geo._places is not None:
-        q = geo._places.project(geo._place_embedder.embed_images([path]))[0]
-        cands += place_candidates(geo._places.embeddings @ q, geo._places.coords, n_place)
-    if first is not None:  # the pipeline's own answer (text clues, landmark, ...) is always a candidate
-        cands.append(Candidate(first.lat, first.lon, max(float(first.confidence), 1e-3), "first:" + first.source))
-    cands = merge(cands)
+    cands = first_stage(path, geo, first, n_map, n_place)
     seg = scene.Segmenter.shared()
     labels = seg.labels(path, width=64)
     comp = raster.composition(labels)
