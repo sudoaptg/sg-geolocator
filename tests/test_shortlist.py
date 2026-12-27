@@ -71,3 +71,4 @@ def test_refine_stays_in_a_trusted_area(monkeypatch, source, limited):
     monkeypatch.setattr(cli, "main", lambda argv: seen.extend(argv))
     cli._refine_with_resect("x.jpg", Prediction(1.3, 103.8, 0.5, source), Namespace(buildings="b", plan=None, transit=None))
     assert ("--within" in seen) == limited
+    assert ("--hints-only" in seen) == (source != "given")

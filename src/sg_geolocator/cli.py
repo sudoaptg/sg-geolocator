@@ -137,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
     rs.add_argument("--buildings", required=True)
     rs.add_argument("--near", help="lat,lon or a place name to search around (default: the first landmark)")
     rs.add_argument("--radius", type=float, default=250.0, help="Search this many metres around --near")
+    rs.add_argument("--hints-only", action="store_true", help="With --auto: stop if the photo shows no block number, "
+                    "known sign or drone layout, instead of searching around a point that is only a guess")
     rs.add_argument("--within", type=float, metavar="M", help="--near is trusted: ignore block numbers and signs of places "
                     "more than M metres from it (default: a block number is looked up island-wide)")
     rs.add_argument("--landmark", action="append", default=[],
@@ -517,6 +519,20 @@ def main(argv: list[str] | None = None) -> int:
             b = b.addressed_within(*_resolve_area(args.near, None, names), args.within)
         if args.auto:
             _auto_hints(args, b, names)
+            if args.hints_only and not (args.block or args.landmark or args.drone):
+                print(json.dumps({"image": args.image, "spots": []}))
+                return 0
+        if args.within and args.auto and not args.landmark and (args.block or args.plan):
+            at = _resolve_area(args.near, None, names)
+            if args.block:
+                spots = plan2d.nearest_blocks(b, args.block.rsplit("=", 1)[0], *at, args.top)
+            else:
+                from . import panorama, raster, scene
+
+                spots = [panorama.nudge(raster.Plan.load(args.plan), b, scene.Segmenter.shared().labels(args.image, width=64),
+                                        *at, args.hfov or _exif_hfov(Image.open(args.image)))]
+            print(json.dumps({"image": args.image, "spots": spots}))
+            return 0
         landmarks = [_parse_landmark(t, b, names, width) for t in args.landmark]
         if args.block and (args.elevated_tracks or args.elevated_lines):  # fast filter before anything else
             from . import transit as transit_mod
@@ -821,6 +837,10 @@ def _refine_with_resect(img, pred, args) -> list:
             "--radius", "600", "--step", "25", "--top", "3"]  # ~1,800 spots: minutes, not half an hour
     if reliability(pred.source)[0] != "low":  # don't let a misread number move a trusted area across the island
         argv += ["--within", str(TRUSTED_AREA_M)]
+    if pred.source != "given":
+        # Moving to where the shapes fit best helps a hand-picked point (a few hundred metres off). It makes
+        # a sign or exact-spot match (within 100 m) worse, and a low guess is usually kilometres off anyway.
+        argv += ["--hints-only"]
     if args.plan:
         argv += ["--plan", args.plan, "--render"]
     if args.transit:
@@ -861,7 +881,9 @@ def _auto_hints(args, b, names=None):
             from .clues import block_number_variants, stacked_numbers
 
             for text, score, x in stacked_numbers(args.image):
-                if len(text) < 3 or score < 0.6:  # two-glyph columns are too often windows or railings
+                # Windows and railings look like digits. On 60 photos, 12 of 18 numbers read at 0.6+ belonged to
+                # no block nearby; at 0.9+ that is 1 of 4, and real numbers read at 0.998.
+                if len(text) < 3 or score < 0.9:
                     continue
                 t = next((v for v in block_number_variants(text) if plan2d.block_candidates(b, v, min_height=0)), None)
                 if t:

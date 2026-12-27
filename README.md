@@ -68,11 +68,24 @@ within 1 km for 5 of 7 photos, but area guesses for only 4 of 38 and landmark gu
 whatever their confidence. A `low` guess comes with `areas`: up to 5 likely neighbourhoods at
 least 1 km apart, named by street. One of the 5 is within 1 km of the true place for 45% of the
 55 benchmark photos and within 2 km for 60% (the top one alone: 20% and 29%). If you recognise
-one, search it precisely (or use the `photo` and `near` inputs of the 2D locate workflow):
+one, search there (or use the `photo` and `near` inputs of the 2D locate workflow):
 
 ```bash
 sg-geolocate predict photo.jpg --near 1.3578,103.8490 --refine --buildings buildings.npz --plan sgplan.json.gz
 ```
+
+What `--refine` does then was tuned on 60 photos with known positions
+(`python scripts/local_rank_eval.py --buildings buildings.npz --plan sgplan.json.gz`, no models needed):
+
+- **A block number is readable:** the nearest block with that number, which is the right one
+  96% of the time when the point is up to 600 m off.
+- **Nothing readable:** the point moves to where the sky and building shapes fit better, traded
+  against distance. Starting up to 400 m off, 35% of photos end within 200 m, against 18% without
+  moving. Starting up to 800 m off it makes no difference, and up to 100 m off it does harm
+  (median 72 m becomes 125 m), so it is only done for a point given with `--near`. Matching
+  vertical edges, used before, was no better than chance here.
+- **No `--near`:** without a block number, sign or drone layout to go on, nothing is refined: a
+  good guess is already closer than this can get, a low one is usually kilometres off.
 
 ## Pinning the exact spot (plan view first, height second)
 
