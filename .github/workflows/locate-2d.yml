@@ -124,7 +124,7 @@ jobs:
       - name: Save results to the repo
         if: always()
         run: |
-          stamp=$(date -u +%Y%m%d-%H%M)
+          stamp=$(date -u +%Y%m%d-%H%M)-${{ github.run_number }}  # runs can finish in the same minute
           mkdir -p benchmarks/runs
           [ -f results.jsonl ] && cp results.jsonl "benchmarks/runs/locate-$stamp.jsonl"
           [ -f bench.json ] && cp bench.json "benchmarks/runs/bench-$stamp.json"
