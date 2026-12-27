@@ -1,0 +1,50 @@
+name: Photo features for offline tuning
+
+# Saves what the search uses from the benchmark photos (labels, edges, text; no photos) to
+# benchmarks/photo_features.json.gz, so ranking changes can be scored without models.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  features:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v2
+      - name: Download the Commons photos
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from sg_geolocator import commons
+          s = commons.session()
+          d = Path("commons_images"); d.mkdir(exist_ok=True)
+          for c in json.load(open("benchmarks/commons_cases.json"))["cases"]:
+              r = s.get(c["url"], timeout=60)
+              if r.status_code == 200:
+                  (d / c["image"]).write_bytes(r.content)
+          print(len(list(d.iterdir())), "photos")
+          PY
+      - run: python scripts/photo_features.py commons_images benchmarks/photos benchmarks/initial --out benchmarks/photo_features.json.gz
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/photo_features.json.gz
+          git diff --cached --quiet || (git commit -m "Photo features for offline tuning" && git pull --rebase -q && git push)
